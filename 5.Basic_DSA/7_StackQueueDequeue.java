@@ -267,5 +267,147 @@ class MyQueue{
 
 //Simple implimentation front = 0 and rear = size-1
 
+class MyDeque {
+    int[] arr;
+    int front, rear, size, capacity;
+
+    MyDeque(int capacity) {
+        this.capacity = capacity;
+        arr = new int[capacity];
+        front = 0;
+        rear = -1;
+        size = 0;
+    }
+
+    // Insert at front
+    void insertFront(int ele) {
+        if (size == capacity) {
+            System.out.println("Deque is Full");
+            return;
+        }
+
+        if (size == 0) {
+            front = rear = 0;
+        } else {
+            front = (front - 1 + capacity) % capacity;
+        }
+
+        arr[front] = ele;
+        size++;
+    }
+
+    // Insert at rear
+    void insertRear(int ele) {
+        if (size == capacity) {
+            System.out.println("Deque is Full");
+            return;
+        }
+
+        if (size == 0) {
+            front = rear = 0;
+        } else {
+            rear = (rear + 1) % capacity;
+        }
+
+        arr[rear] = ele;
+        size++;
+    }
+
+    // Delete from front
+    int deleteFront() {
+        if (size == 0) {
+            System.out.println("Deque is Empty");
+            return -1;
+        }
+
+        int ele = arr[front];
+
+        if (size == 1) {
+            front = 0;
+            rear = -1;
+        } else {
+            front = (front + 1) % capacity;
+        }
+
+        size--;
+        return ele;
+    }
+
+    // Delete from rear
+    int deleteRear() {
+        if (size == 0) {
+            System.out.println("Deque is Empty");
+            return -1;
+        }
+
+        int ele = arr[rear];
+
+        if (size == 1) {
+            front = 0;
+            rear = -1;
+        } else {
+            rear = (rear - 1 + capacity) % capacity;
+        }
+
+        size--;
+        return ele;
+    }
+
+    // Get front
+    int getFront() {
+        if (size == 0) return -1;
+        return arr[front];
+    }
+
+    // Get rear
+    int getRear() {
+        if (size == 0) return -1;
+        return arr[rear];
+    }
+
+    boolean isEmpty() {
+        return size == 0;
+    }
+
+    boolean isFull() {
+        return size == capacity;
+    }
+
+    void display() {
+        if (size == 0) {
+            System.out.println("Deque is Empty");
+            return;
+        }
+
+        for (int i = 0; i < size; i++) {
+            System.out.print(arr[(front + i) % capacity] + " ");
+        }
+        System.out.println();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        MyDeque dq = new MyDeque(5);
+
+        dq.insertRear(10);
+        dq.insertRear(20);
+        dq.insertRear(30);
+
+        dq.insertFront(5);
+        dq.insertFront(1);
+
+        dq.display(); // 1 5 10 20 30
+
+        System.out.println(dq.deleteFront()); // 1
+        System.out.println(dq.deleteRear());  // 30
+
+        dq.display(); // 5 10 20
+
+        System.out.println(dq.getFront()); // 5
+        System.out.println(dq.getRear());  // 20
+    }
+}
 
 
