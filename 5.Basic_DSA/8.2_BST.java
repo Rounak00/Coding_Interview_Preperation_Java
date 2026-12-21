@@ -28,3 +28,10 @@ Node insert(Node root, int x){
 }
 
 // Deletion of Node
+// 1. if a leaf node simple delete
+// 2. if node that have only one left child , simple attach child to its parent
+// 3. if a parent node then need to find its smallest child in parent's right node, and then place it in parent's position
+//     - we can either pick closest smaller or closest greater value, it's on you
+
+// We will use Strivers Delete node code in future Tree series advance DSA
+
