@@ -155,7 +155,7 @@ offer(), poll(), peek(); //[same function]
 
 PriorityQueue<Integer> maxHeap=new PriorityQueue<>(Comparator.reverseOrder());
 
-// Make a priiryt queue based on age of this class
+// Make a prioryt queue based on age of this class
 class Student {
     int age;
     String name;
@@ -180,8 +180,133 @@ PriorityQueue<Student> pq = new PriorityQueue<>(
 //Dequeue (under queue)
 Deque <Integer>=new ArrayDeque<>();
 offer()// already know add in last
-offerFirst() and offerLast()
+offerFirst() & offerLast()
 poll() // already know but remove from first
-pollFirst() and pollLast()
+pollFirst() & pollLast()
 peek()//already know but view the first
-peekFirst() and peekLast()
+peekFirst() & peekLast()
+
+
+
+
+//SET [Duplicate not allowed]
+//Hashset [No order] [All operation -> O(1)]
+Set<Integer> hs=new HashSet<>();
+hs.add(10);
+hs.add(20);
+hs.add(30);
+hs.remove(10);
+hs.contains(10); //T/F
+hs.empty(); //T/F
+hs.size(); // number
+hs.clear(); //clear the test
+
+
+//LinkedHashSet -> Same code only order will be insetion order
+//TreeSet -> Sorted [All Operations -> O(logN)]
+// if we wanna make set for a class then need to have hassCode function
+class Student {
+    int age;
+    String name;
+    int standard;
+
+    Student(int age, String name, int standard) {
+        this.age = age;
+        this.name = name;
+        this.standard = standard;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Student)) return false;
+
+        Student s = (Student) obj;
+
+        return age == s.age &&
+               standard == s.standard &&
+               name.equals(s.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(age, name, standard);
+    }
+}
+
+
+
+
+
+
+//Map [key and value pair but also no key duplicate]
+//Allows one null key and multiple null values.
+// HashMap
+Map <String, Integer> hm=new HashMap<>();
+hm.put("one",1);
+hm.put("two",2);
+hm.put("three",3);
+hm.containsKey("key"); // T/F
+hm.containsValue(2);// T/F
+hm.putIfAbsent("key", 10);// another better way
+hm.isEmpty();
+hm.clear();
+hm.remove(key:"two");
+// map iterate
+for(Map.Entry<String, Integer> e:hm.entrySet()){ // instead entryset() can use keySet(), Values() for only keys
+    print(e);
+    print(e.getKey());
+    print(e.getValue());
+}
+
+//treeMap -> Sorted based on key
+//LinkedHashMap -> insertion order
+
+
+
+//------------------------------------------------------------------------------------------------------------------------------------
+
+// array class 
+int index=Arrays.binarySearch(array, key)
+Array.sort(array);
+Array.fill(array, value);
+
+
+//Collections class
+Collections.min(list);
+Collections.max(list);
+Collections.frequency(list, key);
+Collections.sort(list, Comparator.reverseOrder());// descendeing
+Collections.sort(list); // asc
+//sort a class student
+class Student implements Comparable<Student>{
+    int age;
+    String name;
+    int standard;
+
+    Student(int age, String name, int standard) { ... }
+
+    @Override
+    public int compareTo(Student that){// 0 means both same, neg means that greater
+        return this.rollNo-that.rollNo;
+        // if string it will be
+        //return this.name.CompareTo(that.name)
+    }
+}
+Collections.sort(list)
+// comparable only use with one filed 
+// but if want multiple field 
+// then we have comparator
+Collections.sort(list, new Comparator<Student>(){
+    @Override
+    public int compare(Student o1, Student o2){
+        // 0 means both same, neg means o2 greater
+        return o1.name.compareTo(o2.name);
+    }
+})
+//same in lambda
+Collections.sort(list, (o1,o2)-> o1.name.compareTo(o2.name));
+
+
+
+
