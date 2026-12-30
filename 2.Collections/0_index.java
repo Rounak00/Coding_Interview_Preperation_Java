@@ -259,6 +259,8 @@ for(Map.Entry<String, Integer> e:hm.entrySet()){ // instead entryset() can use k
     print(e.getValue());
 }
 
+ map.put(str, map.getOrDefault(str, 0) + 1);//It checks whether str exists as a key in the HashMap.Increments the existing frequency by 1.
+
 //treeMap -> Sorted based on key
 //LinkedHashMap -> insertion order
 
