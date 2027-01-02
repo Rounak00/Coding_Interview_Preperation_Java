@@ -1,5 +1,13 @@
 # 📚 Resources
 
+## 🗺️ Learning Workflow
+
+<p align="center">
+  <img src="./public/java-roadmap.png" alt="DSA and System Design Learning Workflow" width="100%" />
+</p>
+
+---
+
 - ☕ **1. Java & OOPs** → [Link](https://youtube.com/playlist?list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&si=CoLe0Cv6pgvSB-d8)
 - 🧺 **2. Collections in Java** → [Link](https://youtu.be/rzA7UJ-hQn4?si=RBkgbb_xJ5QjV4d1) _(💡 do Basic DSA first)_
 - ⏱️ **3. Time & Space Complexity** → [Link](https://youtu.be/FPu9Uld7W-E?si=ICz_pep65LNW1RES)
